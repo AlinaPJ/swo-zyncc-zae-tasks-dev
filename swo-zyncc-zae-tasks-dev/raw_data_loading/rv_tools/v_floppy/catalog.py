@@ -1,0 +1,102 @@
+# %%
+from functools import partial
+
+from zae_data_models import rv_tools
+
+from raw_data_loading.rv_tools import processors
+
+MODEL_CLASS = rv_tools.VFloppy
+MAPPING = {
+    'Annotation': 'annotation',
+    'Cluster': 'cluster',
+    'Connected': 'connected',
+    'Datacenter': 'datacenter',
+    'Device Node': 'device_node',
+    'Device Type': 'device_type',
+    'Folder': 'folder',
+    'Host': 'esxi_host',
+    'OS according to the VMware Tools': 'os_according_to_the_vmware_tools',
+    'OS according to the configuration file': 'os_according_to_the_configuration_file',
+    'OS': 'os',
+    'Powerstate': 'powerstate',
+    'Select': 'select',
+    'Starts Connected': 'starts_connected',
+    'Template': 'template',
+    'VI SDK Server': 'vi_sdk_server',
+    'VI SDK UUID': 'vi_sdk_uuid',
+    'VM ID': 'vm_id',
+    'VM UUID': 'vm_uuid',
+    'VM': 'vm_name',
+    'VMRef': 'vmref',
+    'vFloppyCluster': 'cluster',
+    'vFloppyConnected': 'connected',
+    'vFloppyDatacenter': 'datacenter',
+    'vFloppyFolder': 'folder',
+    'vFloppyHost': 'esxi_host',
+    'vFloppyInstanceUUID': 'vi_sdk_uuid',
+    'vFloppyLabel': 'device_node',
+    'vFloppyOS': 'os_according_to_the_configuration_file',
+    'vFloppyOSTools': 'os_according_to_the_vmware_tools',
+    'vFloppyObjectID': 'vm_id',
+    'vFloppyPowerstate': 'powerstate',
+    'vFloppyStartup': 'starts_connected',
+    'vFloppySummary': 'device_type',
+    'vFloppyTemplate': 'template',
+    'vFloppyUUID': 'vm_uuid',
+    'vFloppyVISDKServer': 'vi_sdk_server',
+    'vFloppyVMName': 'vm_name',
+    'vFloppyVMRef': 'vmref',
+}
+
+CUSTOM_FIELDS_TO_IGNORE = [
+    'AH Online',
+    'AH-Online',
+    'Ahold Delhaize',
+    'Application Name',
+    'Application Owner',
+    'Backup Status',
+    'Classification',
+    'ClusterInvariantVMMId',
+    'Corp_Turbo',
+    'Created Date',
+    'Creation Date',
+    'Databases',
+    'Dell EMC vProxy Cleanup Descriptor',
+    'Dell EMC vProxy FLR Session',
+    'Dell EMC vProxy Session',
+    'Department',
+    'Deprtment',
+    'Environment',
+    'Financial Owner',
+    'Last Backup',
+    'Last EMC vProxy Backup',
+    'Metal Class',
+    'NBU_Properties',
+    'NB_LAST_BACKUP',
+    'Network Services',
+    'SRM-com.vmware.vcDr:::protected',
+    'Security',
+    'ServerPurpose',
+    'Slot',
+    'VRM Owner',
+    'Veaam Backup',
+    'Veeam Replication',
+    'XdConfig',
+    'com.emc.avamar.vmware.snapshot',
+    'com.vmware.vdp2.is-protected',
+    'com.vmware.vdp2.protected-by',
+    'vrmManagedMachine',
+]
+
+SECTIONS = [
+    {
+        'name': 'vFloppy',
+        'header': [],  # Empty to allow any header
+        'mapping': MAPPING,
+        'ignored_columns': CUSTOM_FIELDS_TO_IGNORE,
+        'processor': partial(
+            processors.process_csv_rows,
+            model_class=MODEL_CLASS,
+        ),
+    },
+]

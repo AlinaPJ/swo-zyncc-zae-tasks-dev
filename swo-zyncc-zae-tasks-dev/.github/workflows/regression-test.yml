@@ -1,0 +1,64 @@
+name: Regression Test
+
+on:
+  workflow_call:
+    inputs:
+      scenario:
+        type: string
+        required: true
+      taskrunner_branch:
+        description: zae-taskrunner branch to test against (empty for its default branch)
+        type: string
+        required: false
+        default: ''
+      timeout:
+        type: number
+        required: false
+        default: 10
+      backend:
+        type: string
+        required: false
+        default: legacy
+
+jobs:
+  regression-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: ${{ inputs.timeout }}
+    services:
+      arangodb:
+        image: arangodb:3.11.8
+        env:
+          ARANGO_NO_AUTH: 1
+        ports:
+          - 8529:8529
+
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          ssh-key: ${{ secrets.TASKRUNNER_KEY }}
+          repository: software-one/swo-zyncc-zae-taskrunner
+          ref: ${{ inputs.taskrunner_branch }}
+          path: taskrunner
+      - run: sudo mv taskrunner /taskrunner
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends unar
+      - run: make -C /taskrunner install-actions
+        env:
+          ARTIFACTORY_USER: ${{ secrets.ARTIFACTORY_USER_READ_ONLY }}
+          ARTIFACTORY_PASSWORD: ${{ secrets.ARTIFACTORY_PASSWORD_READ_ONLY }}
+      - run: make -C ${{ github.workspace }} install-actions
+        env:
+          ARTIFACTORY_USER: ${{ secrets.ARTIFACTORY_USER_READ_ONLY }}
+          ARTIFACTORY_PASSWORD: ${{ secrets.ARTIFACTORY_PASSWORD_READ_ONLY }}
+
+      - run: >-
+          make unittests tests=tests.test_regression.Scenario${SCENARIO}Test
+          skip_database=false
+          skip_regression=false
+          backend=${{ inputs.backend || 'legacy' }}
+        env:
+          TASKS_PATH: ${{ github.workspace }}
+          SCENARIO: ${{ inputs.scenario }}

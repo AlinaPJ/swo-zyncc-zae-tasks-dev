@@ -1,0 +1,36 @@
+name: Copilot code review setup
+
+# Setup steps for GitHub's Copilot code review agent. They run in its review environment before it
+# reviews a pull request: the `review-setup` action of swo-zyncc-cicd-workflows builds the graphify code
+# graph (local AST only, no LLM, no tokens) so the review can look up definitions and callers instead of
+# reading whole files, and writes the central review criteria and skill for this repository (profile
+# `profiles/<repository name>/` there) into the checkout: REVIEW.md, and the zae-code-review skill, which
+# the profile fetches from swo-zyncc-copilot_skills (its only copy) with `SKILLS_SSH_KEY`, a secret of
+# Copilot's environment.
+# Shared with zae-tasks: edit in zae-taskrunner first and copy verbatim.
+# Copilot uses this file only from the default branch. It also runs on pull requests that change it,
+# so the steps are validated before merge.
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - .github/workflows/copilot-code-review.yml
+
+jobs:
+  # Copilot only picks up a job with this exact name.
+  copilot-setup-steps:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      # A failing setup step does not block the review; Copilot then reviews without the graph.
+      - name: Build code graph and write the review files
+        uses: software-one/swo-zyncc-cicd-workflows/.github/actions/review-setup@v1.2.0
+        with:
+          inject-files: 'true'
+          skills-ssh-key: ${{ secrets.SKILLS_SSH_KEY }}

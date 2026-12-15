@@ -1,0 +1,40 @@
+main:
+  - base-branch:
+    - 'main'
+
+new variations:
+  - changed-files:
+    - any-glob-to-any-file:
+      - '**/catalog.py'
+      - 'consolidation/catalogs/*.py'
+      - 'consolidation/ghostbusters/*.py'
+      - 'licensing/catalog_quantifications.py'
+
+lookup tables:
+  - changed-files:
+    - any-glob-to-any-file:
+      - 'augmentation/machine_type_classification.py'
+      - 'inventory/*.py'
+      - 'identification/mappings.py'
+      - 'transformations/lookup_tables/**'
+
+onboarding:
+  - changed-files:
+    - any-glob-to-any-file:
+      - 'discovery/catalog.py'
+
+reports:
+  - changed-files:
+    - any-glob-to-any-file:
+      - '**/reports/**'
+      - '**/reports_vmware_cluster/**'
+
+documentation:
+  - changed-files:
+    - any-glob-to-any-file:
+      - '**/README.md'
+
+github_actions:
+  - changed-files:
+    - any-glob-to-any-file:
+      - '.github/workflows/**'

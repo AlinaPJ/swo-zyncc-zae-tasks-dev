@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<domain xmlns="http://xmlns.oracle.com/weblogic/domain">
+  <name>Name</name>
+  <domain-version>Domain version</domain-version>
+  <server>
+    <name>Name</name>
+  </server>
+  <app-deployment>
+    <name>Name</name>
+  </app-deployment>
+</domain>

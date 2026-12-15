@@ -1,0 +1,104 @@
+[BEGIN SCRIPT INFO]
+Script Name=/home/bashir/lms_cpuq.sh
+Script Version=16.2.1.0
+Script Command options=
+Script Command shell=/bin/bash
+Script Command user=ROOT
+Script Start Time=09/11/2011 01:11 CEST
+Script End Time=09/11/2011 01:11 CEST
+[END SCRIPT INFO]
+[BEGIN SYSTEM INFO]
+Machine Name=bashir.test
+Operating System Name=Computer
+Operating System Release=9
+System IP Address 1=127.0.0.1
++ cat /proc/cpuinfo
+processor	: 0
+vendor_id	: Starfleet
+cpu family	: 6
+model		: 3
+model name	: Quantum matrix
+stepping	: 2
+cpu MHz		: 1701.000
+cache size	: 9 KB
+physical id	: 0
+siblings	: 1
+core id		: 0
+cpu cores	: 4
+apicid		: 0
+initial apicid	: 0
+fpu		: yes
+fpu_exception	: yes
+cpuid level	: 15
+wp		: yes
+flags		: od
+bogomips	: 1234.56
+clflush size	: 64
+cache_alignment	: 64
+address sizes	: 46 bits physical, 48 bits virtual
+power management:
+
++ set +xv
++ /usr/sbin/dmidecode --type processor
+# dmidecode 2.12
+SMBIOS 2.8 present.
+
+Handle 0x0042, DMI type 4, 42 bytes
+Processor Information
+	Socket Designation: CPU1
+	Type: Central Processor
+	Family: Quantum
+	Manufacturer: Starfleet
+	ID: FF 00 00 00 FF FF FF FF
+	Signature: Type 0, Family 6, Model 63, Stepping 2
+	Flags:
+		OD (Omega directive)
+	Version: Quantum matrix
+	Voltage: 0.0 V
+	External Clock: 100 MHz
+	Max Speed: 4000 MHz
+	Current Speed: 3500 MHz
+	Status: Populated, Enabled
+	Upgrade: Socket LGA2011-3
+	L1 Cache Handle: 0x003F
+	L2 Cache Handle: 0x0040
+	L3 Cache Handle: 0x0041
+	Serial Number: Not Specified
+	Asset Tag: Not Specified
+	Part Number: Not Specified
+	Core Count: 4
+	Core Enabled: 4
+	Thread Count: 8
+	Characteristics:
+		Holodeck
+
+Handle 0x0043, DMI type 4, 42 bytes
+Processor Information
+	Socket Designation: CPU2
+	Type: <OUT OF SPEC>
+	Family: <OUT OF SPEC>
+	Manufacturer: Not Specified
+	ID: 00 00 00 00 00 00 00 00
+	Version: Not Specified
+	Voltage: Unknown
+	External Clock: Unknown
+	Max Speed: Unknown
+	Current Speed: Unknown
+	Status: Unpopulated
+	Upgrade: <OUT OF SPEC>
+	L1 Cache Handle: Not Provided
+	L2 Cache Handle: Not Provided
+	L3 Cache Handle: Not Provided
+	Serial Number: Not Specified
+	Asset Tag: Not Specified
+	Part Number: Not Specified
+	Characteristics: None
+
++ /usr/sbin/dmidecode --type system
++ egrep -i 'system information|manufacturer|product'
+System Information
+	Manufacturer: Borg
+	Product Name: Unimatrix-Zero
++ set +xv
+12345 0
+[END SYSTEM INFO]

@@ -1,0 +1,2 @@
+# Local packages from Artifactory
+zae-testdata==1.8.1

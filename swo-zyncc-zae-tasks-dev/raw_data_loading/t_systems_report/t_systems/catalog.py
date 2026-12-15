@@ -1,0 +1,71 @@
+# %%
+from raw_data_loading.t_systems_report.t_systems import processors
+
+SECTIONS = [
+    {
+        'name': 'Hosts',
+        'sheet_name': 'Hosts',
+        'header_rows': [0],
+        'header': [
+            'extension_data_name',
+            'datacenter',
+            'cluster',
+            'extension_data_summary_hardware_cpu_model',
+            'extension_data_summary_hardware_num_cpu_pkgs',
+            'extension_data_summary_hardware_num_cpu_cores',
+            'extension_data_config_product_name',
+            'extension_data_summary_hardware_vendor',
+            'extension_data_summary_hardware_model',
+            'extension_data_client_serviceurl',
+        ],
+        'mapping': {
+            'Host': 'extension_data_name',
+            'Datacenter': 'datacenter',
+            'Cluster': 'cluster',
+            'CPU Model': 'extension_data_summary_hardware_cpu_model',
+            '# CPU': 'extension_data_summary_hardware_num_cpu_pkgs',
+            '# Cores': 'extension_data_summary_hardware_num_cpu_cores',
+            'ESX Version': 'extension_data_config_product_name',
+            'Vendor': 'extension_data_summary_hardware_vendor',
+            'Model': 'extension_data_summary_hardware_model',
+            'vCenter': 'extension_data_client_serviceurl',
+            'Platform': 'extension_data_client_serviceurl',
+        },
+        'ignored_columns': [
+            'Cores per CPU',
+            'Host.1',
+        ],
+        'processor': processors.process_xlsx_hosts_data,
+    },
+    {
+        'name': 'VMs',
+        'sheet_name': 'VMs',
+        'header_rows': [0],
+        'header': [
+            'vm',
+            'dns',
+            'powerstate',
+            'extension_data_name',
+            'datacenter',
+            'cluster',
+            'guest_os_full_name',
+            'extension_data_client_serviceurl',
+        ],
+        'mapping': {
+            'VM': 'vm',
+            'DNS Name': 'dns',
+            'Powerstate': 'powerstate',
+            'Host': 'extension_data_name',
+            'Datacenter': 'datacenter',
+            'Cluster': 'cluster',
+            'OS according to the configuration file': 'guest_os_full_name',
+            'vCenter': 'extension_data_client_serviceurl',
+            'Platform': 'extension_data_client_serviceurl',
+        },
+        'ignored_columns': [
+            'SecondName',
+            'CPUs',
+        ],
+        'processor': processors.process_xlsx_virtual_data,
+    },
+]

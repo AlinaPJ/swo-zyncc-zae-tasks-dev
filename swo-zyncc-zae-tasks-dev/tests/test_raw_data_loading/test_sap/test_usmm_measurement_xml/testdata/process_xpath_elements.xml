@@ -1,0 +1,17 @@
+<?xml version='1.0'?>
+<Document>
+    <Transport>
+        <Ship>USS Defiant NX-74205</Ship>
+    </Transport>
+    <Destination>
+        <Station>Deep Space Station K-7</Station>
+        <Officers>
+            <Officer>
+                <Name>Bashir</Name>
+            </Officer>
+            <Officer>
+                <Name>Phlox</Name>
+            </Officer>
+        </Officers>
+    </Destination>
+</Document>

@@ -1,0 +1,2 @@
+bashir,JULIAN,/product/medbay,-rwsr-s--x 1 julian bashir 9 Oct 11 2011 /products/medbay/scanner
+crusher,BEVERLY,/product/sickbay,-rwsr-s--x 1 beverly crusher 1701 Oct 11 2011 /products/sickbay/scanner

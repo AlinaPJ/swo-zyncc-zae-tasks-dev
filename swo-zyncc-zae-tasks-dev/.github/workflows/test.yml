@@ -1,0 +1,261 @@
+name: Test
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+on:
+  push:
+    branches-ignore:
+      - main
+  workflow_call:
+    inputs:
+      taskrunner_branch:
+        description: zae-taskrunner branch to test against (empty for its default branch)
+        type: string
+        required: false
+        default: ''
+      backend:
+        type: string
+        required: false
+        default: legacy
+  workflow_dispatch:
+    inputs:
+      taskrunner_branch:
+        description: zae-taskrunner branch to test against (empty for its default branch)
+        default: ''
+        type: string
+        required: false
+      skip_database_tests:
+        default: false
+        type: boolean
+        required: true
+      skip_regression_tests:
+        default: false
+        type: boolean
+        required: true
+      backend:
+        description: Database backend to test (legacy or package)
+        default: legacy
+        type: string
+        required: false
+env:
+  ARTIFACTORY_USER: ${{ secrets.ARTIFACTORY_USER_READ_ONLY }}
+  ARTIFACTORY_PASSWORD: ${{ secrets.ARTIFACTORY_PASSWORD_READ_ONLY }}
+
+jobs:
+  lint-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          ssh-key: ${{ secrets.TASKRUNNER_KEY }}
+          repository: software-one/swo-zyncc-zae-taskrunner
+          ref: ${{ inputs.taskrunner_branch }}
+          path: taskrunner
+      - run: sudo mv taskrunner /taskrunner
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - run: make -C /taskrunner install-lint
+      - run: make linttest
+        env:
+          RUFF_OUTPUT_FORMAT: github
+
+  unittest-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      arangodb:
+        image: arangodb:3.11.8
+        env:
+          ARANGO_NO_AUTH: 1
+        ports:
+          - 8529:8529
+
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          ssh-key: ${{ secrets.TASKRUNNER_KEY }}
+          repository: software-one/swo-zyncc-zae-taskrunner
+          ref: ${{ inputs.taskrunner_branch }}
+          path: taskrunner
+      - run: sudo mv taskrunner /taskrunner
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends unar
+      - run: make -C /taskrunner install-actions
+        env:
+          ARTIFACTORY_USER: ${{ secrets.ARTIFACTORY_USER_READ_ONLY }}
+          ARTIFACTORY_PASSWORD: ${{ secrets.ARTIFACTORY_PASSWORD_READ_ONLY }}
+      - run: make -C ${{ github.workspace }} install-actions
+        env:
+          ARTIFACTORY_USER: ${{ secrets.ARTIFACTORY_USER_READ_ONLY }}
+          ARTIFACTORY_PASSWORD: ${{ secrets.ARTIFACTORY_PASSWORD_READ_ONLY }}
+
+      - run: >-
+          make coveragetest
+          skip_database=${{ inputs.skip_database_tests || 'false' }}
+          skip_regression='true'
+          backend=${{ inputs.backend || 'legacy' }}
+        env:
+          TASKS_PATH: ${{ github.workspace }}
+      - run: |
+          echo '## Test coverage report' >> $GITHUB_STEP_SUMMARY
+          echo '```' >> $GITHUB_STEP_SUMMARY
+          coverage report >> $GITHUB_STEP_SUMMARY
+          echo '```' >> $GITHUB_STEP_SUMMARY
+      - run: coverage xml
+      - uses: actions/upload-artifact@v7
+        with:
+          name: unittest-coverage-xml
+          path: coverage.xml
+          if-no-files-found: error
+
+  regression-1:
+    needs:
+      - lint-test
+      - unittest-test
+    uses: ./.github/workflows/regression-test.yml
+    secrets: inherit
+    with:
+      scenario: '001'
+      taskrunner_branch: ${{ inputs.taskrunner_branch }}
+      backend: ${{ inputs.backend }}
+
+  regression-2:
+    needs:
+      - lint-test
+      - unittest-test
+    uses: ./.github/workflows/regression-test.yml
+    secrets: inherit
+    with:
+      scenario: '002'
+      taskrunner_branch: ${{ inputs.taskrunner_branch }}
+      backend: ${{ inputs.backend }}
+
+  regression-3:
+    needs:
+      - lint-test
+      - unittest-test
+    uses: ./.github/workflows/regression-test.yml
+    secrets: inherit
+    with:
+      scenario: '003'
+      taskrunner_branch: ${{ inputs.taskrunner_branch }}
+      timeout: 20
+      backend: ${{ inputs.backend }}
+
+  regression-4:
+    needs:
+      - lint-test
+      - unittest-test
+    uses: ./.github/workflows/regression-test.yml
+    secrets: inherit
+    with:
+      scenario: '004'
+      taskrunner_branch: ${{ inputs.taskrunner_branch }}
+      timeout: 20
+      backend: ${{ inputs.backend }}
+
+  regression-5:
+    needs:
+      - lint-test
+      - unittest-test
+    uses: ./.github/workflows/regression-test.yml
+    secrets: inherit
+    with:
+      scenario: '005'
+      taskrunner_branch: ${{ inputs.taskrunner_branch }}
+      backend: ${{ inputs.backend }}
+
+  regression-6:
+    needs:
+      - lint-test
+      - unittest-test
+    uses: ./.github/workflows/regression-test.yml
+    secrets: inherit
+    with:
+      scenario: '006'
+      taskrunner_branch: ${{ inputs.taskrunner_branch }}
+      backend: ${{ inputs.backend }}
+
+  regression-7:
+    needs:
+      - lint-test
+      - unittest-test
+    uses: ./.github/workflows/regression-test.yml
+    secrets: inherit
+    with:
+      scenario: '007'
+      taskrunner_branch: ${{ inputs.taskrunner_branch }}
+      backend: ${{ inputs.backend }}
+
+  regression-8:
+    needs:
+      - lint-test
+      - unittest-test
+    uses: ./.github/workflows/regression-test.yml
+    secrets: inherit
+    with:
+      scenario: '008'
+      taskrunner_branch: ${{ inputs.taskrunner_branch }}
+      backend: ${{ inputs.backend }}
+
+  regression-9:
+    needs:
+      - lint-test
+      - unittest-test
+    uses: ./.github/workflows/regression-test.yml
+    secrets: inherit
+    with:
+      scenario: '009'
+      taskrunner_branch: ${{ inputs.taskrunner_branch }}
+      backend: ${{ inputs.backend }}
+
+  regression-test:
+    needs:
+      - regression-1
+      - regression-2
+      - regression-3
+      - regression-4
+      - regression-5
+      - regression-6
+      - regression-7
+      - regression-8
+      - regression-9
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+  check-plan-directory:
+    needs:
+      - regression-test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check plan/ directory is empty
+        run: |
+          files=$(find plan/ -type f ! -name '.gitkeep')
+          if [ -n "$files" ]; then
+            echo "::error::plan/ directory is not empty — remove plan files before merging."
+            echo "$files"
+            exit 1
+          fi
+
+  report-to-sonarcloud:
+    needs: unittest-test
+    permissions:
+      contents: read
+    if: always() && (github.event_name == 'pull_request' || github.ref_name == github.event.repository.default_branch)
+    uses: software-one/swo-zyncc-cicd-workflows/.github/workflows/sonarcloud.yml@v1.1.1
+    with:
+      coverage-artifacts: ${{ needs.unittest-test.result == 'success' && 'unittest-coverage-xml' || '' }}
+    secrets:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}

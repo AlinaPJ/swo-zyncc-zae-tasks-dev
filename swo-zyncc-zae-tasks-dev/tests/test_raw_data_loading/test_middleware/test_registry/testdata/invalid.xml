@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bea-product-information>
+  <host name="name">
+  <java-installation>
+  </java-installation>
+  <product name="name">
+    <release level="level">
+    </release>
+  </product>
+  </host>
+</bea-product-information>

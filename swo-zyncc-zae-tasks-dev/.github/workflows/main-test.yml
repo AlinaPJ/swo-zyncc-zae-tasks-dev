@@ -1,0 +1,26 @@
+name: Main test
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}-taskrunner-main
+  cancel-in-progress: true
+
+on:
+  push:
+    branches: 
+      - main
+      - dev
+  pull_request:
+    types: 
+      - opened
+      - synchronize
+      - reopened
+      - ready_for_review
+    branches: 
+      - main
+      - dev
+
+jobs:
+  tests:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
+    uses: ./.github/workflows/test.yml
+    secrets: inherit

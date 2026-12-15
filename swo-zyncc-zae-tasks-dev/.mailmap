@@ -1,0 +1,120 @@
+# Check current list using
+# $ git shortlog -sne
+
+# Leukeleu
+Arne de Laat <adelaat@leukeleu.nl>
+Arne de Laat <adelaat@leukeleu.nl> <arne@delaat.net>
+Bram Simons <bsimons@leukeleu.nl>
+Dennis Bunskoek <dbunskoek@leukeleu.nl>
+Maryna Finko <mfinko@leukeleu.nl>
+Maryna Finko <mfinko@leukeleu.nl> <129845613+mfinkoleukeleu@users.noreply.github.com>
+Mathias Kirkeng <mkirkeng@leukeleu.nl>
+Mathias Kirkeng <mkirkeng@leukeleu.nl> <120015269+mkirkeng-leukeleu@users.noreply.github.com>
+Tomek Puzio <tpuzio@leukeleu.nl>
+Tomek Puzio <tpuzio@leukeleu.nl> <62762882+tomaszpuzio@users.noreply.github.com>
+Wouter de Vries <wdevries@leukeleu.nl>
+Wouter de Vries <wdevries@leukeleu.nl> <wdevries@ridethepony.nl>
+Wouter de Vries <wdevries@leukeleu.nl> <wouter@oxyzen.nl>
+
+# SoftwareONE / B-lay
+Adrian Cristache <adrian.cristache@softwareone.com>
+Adrian Cristache <adrian.cristache@softwareone.com> <adrian.cristache@b-lay.com>
+Albert Negura <albert.negura@softwareone.com>
+Albert Negura <albert.negura@softwareone.com> <114985818+AlbertNeguraSWO@users.noreply.github.com>
+Alecsandra Vintilescu <alecsandra.vintilescu@b-lay.com>
+Alexander Staszewski <alexander.staszewski@softwareone.com>
+Alexander Staszewski <alexander.staszewski@softwareone.com> <127318224+alexanderstaszewskiswo@users.noreply.github.com>
+Alexandra Barbu <alexandra.barbu@softwareone.com>
+Alexandru Cojocaru <alexandru.cojocaru@b-lay.com>
+Alexandru Virvorea <alexandru.virvorea@softwareone.com>
+Alexandru Virvorea <alexandru.virvorea@softwareone.com> <99275750+avirvorea@users.noreply.github.com>
+Alin Mihaila <alin.mihaila@b-lay.com>
+Alina Andreea Jianu <alina.jianu@softwareone.com>
+Alina Andreea Jianu <alina.jianu@softwareone.com> <99263585+AlinaJianu@users.noreply.github.com>
+Alina Andreea Jianu <alina.jianu@softwareone.com> <alina.jianu@b-lay.com>
+Ana Hartan <ana.hartan@softwareone.com>
+Ana Hartan <ana.hartan@softwareone.com> <103414138+anahartan@users.noreply.github.com>
+Ana Hartan <ana.hartan@softwareone.com> <ana.agavriloaiei@b-lay.com>
+Ana Hartan <ana.hartan@softwareone.com> <ana.hartan@b-lay.com>
+Andrei Agavriloaiei <andrei.agavriloaiei@softwareone.com>
+Andrei Agavriloaiei <andrei.agavriloaiei@softwareone.com> <99321857+andreiaga2@users.noreply.github.com>
+Andrei Agavriloaiei <andrei.agavriloaiei@softwareone.com> <andrei.agavriloaiei@b-lay.com>
+Andrei Agavriloaiei <andrei.agavriloaiei@softwareone.com> <andrei@work.tp>
+Andrei Marghioala <andrei.marghioala@b-lay.com>
+Cristóbal Marrero-Winkens <cristobal.marrero-winkens@softwareone.com>
+Cristóbal Marrero-Winkens <cristobal.marrero-winkens@softwareone.com> <67985669+CrisMW@users.noreply.github.com>
+Cristóbal Marrero-Winkens <cristobal.marrero-winkens@softwareone.com> <cristobal.marrero-w@softwareone.com>
+Cristóbal Marrero-Winkens <cristobal.marrero-winkens@softwareone.com> <cristobal.marrerowin@softwareone.com>
+Elena Beizadea <elena.beizadea@softwareone.com>
+Elena Beizadea <elena.beizadea@softwareone.com> <117738627+ElenaBeizadea@users.noreply.github.com>
+Elena Olteanu <elena.olteanu@softwareone.com>
+Elena Olteanu <elena.olteanu@softwareone.com> <99263927+elena-olteanu@users.noreply.github.com>
+Eliza Dascalu <eliza.dascalu@softwareone.com>
+Eliza Dascalu <eliza.dascalu@softwareone.com> <99275802+ElizaIoanaDascalu@users.noreply.github.com>
+Evelin Diaz <evelin.diaz@softwareone.com>
+Florin Deciu <florin.deciu@softwareone.com>
+Florin Deciu <florin.deciu@softwareone.com> <115224876+FlorinDeciu@users.noreply.github.com>
+Gabriel Dragoi <gabriel.dragoi@b-lay.com>
+Gregor Rick <gregor.rick@softwareone.com>
+Gregor Rick <gregor.rick@softwareone.com> <134383037+grick-swo@users.noreply.github.com>
+Iana Bagrin <iana.bagrin@softwareone.com>
+Ibrahim Kiremitci <ibrahim.kiremitci@softwareone.com>
+Ibrahim Kiremitci <ibrahim.kiremitci@softwareone.com> <150704614+ibrahim-kiremitci@users.noreply.github.com>
+Iuliana Donisa <iuliana.donisa@softwareone.com>
+Iuliana Donisa <iuliana.donisa@softwareone.com> <iuliana.donisa@b-lay.com>
+Jan-Willem Waterlaat <janwillem.waterlaat@softwareone.com>
+Jan-Willem Waterlaat <janwillem.waterlaat@softwareone.com> <janwillem.waterlaat@b-lay.com>
+Jasper van Weers <jasper.vanweers@softwareone.com>
+Jasper van Weers <jasper.vanweers@softwareone.com> <99264234+Jasper-van-Weers@users.noreply.github.com>
+Jasper van Weers <jasper.vanweers@softwareone.com> <jasper.van.weers@b-lay.com>
+Jasper van Weers <jasper.vanweers@softwareone.com> <root@zae-8471-memhel-prd-service-75f796fc8-4gbhg>
+Jerson Cortes <jerson.cortes@softwareone.com>
+Jerson Cortes <jerson.cortes@softwareone.com> <Jerson.Cortes@softwareone.com>
+Juan Salazar <Juan.Salazar@softwareone.com>
+Juan Salazar <Juan.Salazar@softwareone.com> <138694436+JuansalazarSO@users.noreply.github.com>
+Larisa Bogatu <larisa.bogatu@b-lay.com>
+Laura Haraba <laura.haraba@b-lay.com>
+Mangiurea Steluta <steluta.mangiurea@b-lay.com>
+Mariana M Gómez <mariana.gomez@softwareone.com>
+Mariana M Gómez <mariana.gomez@softwareone.com> <138810772+marianamggSO@users.noreply.github.com>
+Martha Kartalidou <martha.kartalidou@softwareone.com>
+Martha Kartalidou <martha.kartalidou@softwareone.com> <99275491+marthakartalidou@users.noreply.github.com>
+Marwan ElAyouti <marwan.elayouti@softwareone.com>
+Marwan ElAyouti <marwan.elayouti@softwareone.com> <143816264+marwanelayoutiSWO@users.noreply.github.com>
+Matthew Hoad <matthew.hoad@softwareone.com>
+Matthew Hoad <matthew.hoad@softwareone.com> <98753642+MatthewHoadSWO@users.noreply.github.com>
+Matthew Hoad <matthew.hoad@softwareone.com> <98753642+MatthewKylesSWO@users.noreply.github.com>
+Matthew Hoad <matthew.hoad@softwareone.com> <matthew.kyles@softwareone.com>
+Mihaela Panait <mihaela.panait@softwareone.com>
+Mihaela Panait <mihaela.panait@softwareone.com> <120101644+Mihaela2109@users.noreply.github.com>
+Mihaela Sterian <mihaela.sterian@b-lay.com>
+Mihai Mihalache <mihai.mihalache@softwareone.com>
+Mihai Mihalache <mihai.mihalache@softwareone.com> <113688019+MihaiM-ZAE@users.noreply.github.com>
+Mihai Popa <mihai.popa@softwareone.com>
+Mihai Popa <mihai.popa@softwareone.com> <99724972+Popa-Mihai@users.noreply.github.com>
+Mihai Popa <mihai.popa@softwareone.com> <mihai.popa@b-lay.com>
+Moyo Akala <moyo.akala@softwareone.com>
+Moyo Akala <moyo.akala@softwareone.com> <115019695+moyoakala@users.noreply.github.com>
+Omar Alabbasi <omar.alabbasi@softwareone.com>
+Omar Alabbasi <omar.alabbasi@softwareone.com> <99274411+omar-alabbasi-softwareone@users.noreply.github.com>
+Orhan Seit <orhan.seit@softwareone.com>
+Patrick de Veer <patrick.de.veer@b-lay.com>
+Paulo Lins <paulo.lins@softwareone.com>
+Paulo Lins <paulo.lins@softwareone.com> <99264508+paulolins-swo@users.noreply.github.com>
+Piotr Lukasz <piotr.lukasz@softwareone.com>
+Piotr Lukasz <piotr.lukasz@softwareone.com> <152880478+PiotrLukaszSWO@users.noreply.github.com>
+Randy Bal <randy.bal@b-lay.com>
+Robert Greene <robert.greene@softwareone.com>
+Serban Mihalcea <serban.mihalcea@b-lay.com>
+Serban Mihalcea <serban.mihalcea@b-lay.com> <SerbanMihalcea@Serbans-MacBook-Pro.local>
+Serban Mihalcea <serban.mihalcea@b-lay.com> <ioanserban.mihalcea@gmail.com>
+Stefan Bordei <stefan.bordei@softwareone.com>
+Stefan Bordei <stefan.bordei@softwareone.com> <149614448+StefanBordeiSWO@users.noreply.github.com>
+Stefan Bordei <stefan.bordei@softwareone.com> <Stefan.Bordei@softwareone.com>
+Taidgh Murray <taidgh.murray@softwareone.com>
+Taidgh Murray <taidgh.murray@softwareone.com> <110818152+TaidghVMurray@users.noreply.github.com>
+Taidgh Murray <taidgh.murray@softwareone.com> <Taidgh.Murray@softwareone.com>
+Vlad Alexe <vlad.alexe@softwareone.com>
+Vlad Alexe <vlad.alexe@softwareone.com> <vlad.alexe@b-lay.com>
+Whinney Chow <whinney.chow@softwareone.com>
+Whinney Chow <whinney.chow@softwareone.com> <99397519+whinnney@users.noreply.github.com>

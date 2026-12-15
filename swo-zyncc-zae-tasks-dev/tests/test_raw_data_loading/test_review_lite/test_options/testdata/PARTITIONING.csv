@@ -1,0 +1,43 @@
+
+*** PARTITIONING
+======================================================================
+
+ORACLE PARTITIONING INSTALLED: TRUE
+
+OWNER                SEGMENT_TYPE       SEGMENT_NAME     MIN_CREATED         MIN_LAST_DLL_TIME
+-------------------- ------------------ ---------------- ------------------- -------------------
+SYS                  INDEX PARTITION    ZIMMERMAN        2001-11-11_11:11:11 2001-11-11_11:11:11
+
+1 row selected.
+
+IF NO ROWS ARE RETURNED, THEN PARTITIONING IS NOT BEING USED.
+
+IF ROWS ARE RETURNED, CHECK THAT BOTH OWNER AND SEGMENT ARE
+ORACLE CREATED. IF NOT, THEN PARTITIONING IS BEING USED.
+
+* Partitioned objects on RECYCLEBIN
+
+no rows selected
+
+
+
+END OF READABLE SECTION
+
+
+*****************************************************
+*****************************************************
+*****************************************************
+*****                                           *****
+*****      The section below is used            *****
+*****      for automatic processing.            *****
+*****                                           *****
+*****************************************************
+*****************************************************
+*****************************************************
+
+
+
+GREPME>>,aegup01,BJP,2016-09-25_17:57:22,aegup01,BJP,PARTITIONING~HEADER,PARTITIONED_SEGMENTS~HEADER,1,count,OWNER,SEGMENT_TYPE,SEGMENT_NAME,MIN_CREATED,MIN_LAST_DLL_TIME,
+
+GREPME>>,aegup01,BJP,2016-09-25_17:57:22,aegup01,BJP,PARTITIONING,PARTITIONED_SEGMENTS,1,count,SYS,INDEX PARTITION,ZIMMERMAN,2001-11-11_11:11:11,2001-11-11_11:11:11,
+

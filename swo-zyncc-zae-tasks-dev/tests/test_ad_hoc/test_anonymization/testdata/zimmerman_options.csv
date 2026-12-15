@@ -1,0 +1,8 @@
+MACHINE_ID,DB_NAME,TIMESTAMP,HOST_NAME,INSTANCE_NAME,OPTION_NAME,OPTION_QUERY,SQL_ERROR_CODE,SQL_ERROR_MESSAGE,COL010,COL020,COL030,COL040,COL050,COL060,COL070,COL080,COL090,COL100,COL110,COL120,COL130,COL140,COL150,COL160
+bashir,zimmerman,2020-11-11_11:11:11,bashir,ZIMMERMAN,V$VERSION,,,,Oracle Database 11g Enterprise Edition Release 11.2.0.1.0 - 64bit Production,,,,,,,,,,,,,,,
+bashir,zimmerman,2020-11-11_11:11:11,bashir,ZIMMERMAN,DBA_FEATURE_USAGE_STATISTICS,FEATURE_INFO,,,Deep Space 9,Spatial,11.2.0.1.0,111111111,,,,,,,,,,,,
+bashir,crusher,2020-12-22_22:22:22,bashir,CRUSHER,V$VERSION,,,,Oracle Database 11g Enterprise Edition Release 11.2.0.1.0 - 64bit Production,,,,,,,,,,,,,,,
+bashir,crusher,2020-12-22_22:22:22,bashir,CRUSHER,DBA_REGISTRY,>=9i_r2,,,Oracle XML Database,11.2.0.1.0,VALID,11-NOV-2020 11:11:11,XDB,,,,,,,,,,,
+bashir,crusher,2020-12-22_22:22:22,bashir,CRUSHER,DBA_FEATURE_USAGE_STATISTICS,10g,,,Spatial,11.2.0.1.0,0,111,FALSE,,,2020-11-11_11:11:11,111111,111111111,,,,,,
+phlox,emh,2020-12-23_21:21:21,phlox,EMH,V$VERSION,,,,Oracle Database 11g Enterprise Edition Release 11.2.0.1.0 - 64bit Production,,,,,,,,,,,,,,,
+phlox,emh,2020-12-23_21:21:21,phlox,EMH,DBA_REGISTRY,>=9i_r2,,,Oracle XML Database,11.2.0.1.0,VALID,11-NOV-2020 11:11:11,XDB,,,,,,,,,,,

@@ -1,0 +1,9 @@
+TYPE OF REPORT,PROVISION REPORT
+REPORT GENERATED DATE,2021.11.11 11:11:11,,
+,,,,
+Application Group,Application,User@Directory,Role,
+,,,,
+Default Application Group,SICKBAY,bashir@Native Directory,Enhanced User,
+,,,Doctor,
+,,crusher@Native Directory,Doctor,
+,BRIDGE,picard@Native Directory,Captain,

@@ -1,0 +1,29 @@
+[BEGIN SCRIPT INFO]
+Script Name=/script/name
+Script Version=1.1
+Script Command options=options
+Script Command shell=shell
+Script Command user=user
+Available Drives and types=
+DrivesAndTypes
+Script Filter File options=
+Fileoptions
+Filter File options=
+Fileoptions
+Script Filter File options=options
+[END SCRIPT INFO]
+[BEGIN MACHINE INFO]
+[END MACHINE INFO]
+[BEGIN ORACLE PROCESS INFO]
+---
+Process# 1 : process
+Process# 2 : process
+Name: name
+ExecutablePath: path
+CommandLine: line
+[END ORACLE PROCESS INFO]
+[BEGIN SEARCH INFO]
+Search start=start
+Search finish=finish
+Search nfs=nfs
+[END SEARCH INFO]

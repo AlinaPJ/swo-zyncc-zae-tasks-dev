@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Domain Name="name">
+  <Server Name="name">
+  </Server>
+  <Cluster Name="name">
+  </Cluster>
+  <Application Name="name">
+  </Application>
+</Domain>

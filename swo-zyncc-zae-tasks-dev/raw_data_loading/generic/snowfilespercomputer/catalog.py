@@ -1,0 +1,51 @@
+# %%
+from raw_data_loading.generic import processors
+
+SECTIONS = [
+    {
+        'name': 'snow_files_per_computer',
+        'header': [
+            'RawAbstractMachine__name',
+            'RawPhysicalMachine__manufacturer',
+            'RawPhysicalMachine__model',
+            'RawSoftwareComponentOperatingSystem__name',
+            'RawSoftwareComponent__name',
+            'RawSoftwareComponent__publisher',
+            'RawSoftwareComponent__version',
+        ],
+        'mapping': {
+            'Application manufacturer': 'RawSoftwareComponent__publisher',
+            'Application': 'RawSoftwareComponent__name',
+            'Computer manufacturer': 'RawPhysicalMachine__manufacturer',
+            'Computer name': 'RawAbstractMachine__name',
+            'Full version (file)': 'RawSoftwareComponent__version',
+            'Model': 'RawPhysicalMachine__model',
+            'Operating system': 'RawSoftwareComponentOperatingSystem__name',
+            'Product version (file)': 'RawSoftwareComponent__version',
+        },
+        'ignored_columns': [
+            'Application bundle (DIS)',
+            'Application group (DIS)',
+            'Description (file)',
+            'Executable path (file)',
+            'First used',
+            'IP-address',
+            'Installed',
+            'Is registry (file)',
+            'Language (file)',
+            'Last scanned',
+            'Last used',
+            'Manufacturer (file)',
+            'Mobile',
+            'Organisation',
+            'Organization',
+            'Per run (hh:mm)',
+            'Portable',
+            'Run',
+            'Server',
+            'Status',
+            'Virtual',
+        ],
+        'processor': processors.process_csv_rows,
+    },
+]

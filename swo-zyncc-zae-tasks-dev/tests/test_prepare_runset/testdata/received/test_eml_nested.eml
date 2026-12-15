@@ -1,0 +1,48 @@
+Content-Type: multipart/mixed; boundary="===============0356254749976380839=="
+MIME-Version: 1.0
+Subject: Email with Nested EML
+From: sender@test.com
+To: recipient@test.com
+
+--===============0356254749976380839==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+See the attached email
+--===============0356254749976380839==
+Content-Type: message/rfc822
+MIME-Version: 1.0
+Content-Disposition: attachment; filename="forwarded.eml"
+
+Content-Type: multipart/mixed; boundary="===============6307691776465875352=="
+MIME-Version: 1.0
+Subject: Forwarded Email
+From: original@test.com
+To: recipient@test.com
+
+--===============6307691776465875352==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+This is the forwarded email body
+--===============6307691776465875352==
+Content-Type: application/octet-stream
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="inner_file.txt"
+
+SW5uZXIgYXR0YWNobWVudCBjb250ZW50
+
+--===============6307691776465875352==--
+
+--===============0356254749976380839==
+Content-Type: application/octet-stream
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="test_file.txt"
+
+Tm9ybWFsIGZpbGUgY29udGVudA==
+
+--===============0356254749976380839==--

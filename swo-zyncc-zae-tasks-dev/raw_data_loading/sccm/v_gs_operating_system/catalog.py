@@ -1,0 +1,81 @@
+# %%
+from functools import partial
+
+from zae_data_models import sccm
+
+from raw_data_loading.sccm import processors
+
+MAPPING = {
+    'ResourceID': 'resource_id',
+    'GroupID': 'group_id',
+    'RevisionID': 'revision_id',
+    'AgentID': 'agent_id',
+    'TimeStamp': 'time_stamp',
+    'BootDevice0': 'boot_device',
+    'BuildNumber0': 'build_number',
+    'BuildType0': 'build_type',
+    'Caption0': 'caption',
+    'CodeSet0': 'code_set',
+    'CountryCode0': 'country_code',
+    'CSDVersion0': 'csd_version',
+    'CurrentTimeZone0': 'current_time_zone',
+    'Debug0': 'debug',
+    'Description0': 'description',
+    'Distributed0': 'distributed',
+    'ForegroundApplicationBoost0': 'foreground_application_boost',
+    'FreePhysicalMemory0': 'free_physical_memory',
+    'FreeSpaceInPagingFiles0': 'free_space_in_paging_files',
+    'FreeVirtualMemory0': 'free_virtual_memory',
+    'InstallDate0': 'install_date',
+    'LastBootUpTime0': 'last_boot_up_time',
+    'LocalDateTime0': 'local_date_time',
+    'Locale0': 'locale',
+    'Manufacturer0': 'manufacturer',
+    'MaxNumberOfProcesses0': 'max_number_of_processes',
+    'MaxProcessMemorySize0': 'max_process_memory_size',
+    'MUILanguages0': 'mui_languages',
+    'Name0': 'name',
+    'NumberOfLicensedUsers0': 'number_of_licensed_users',
+    'NumberOfProcesses0': 'number_of_processes',
+    'NumberOfUsers0': 'number_of_users',
+    'OperatingSystemSKU0': 'operating_system_sku',
+    'Organization0': 'organization',
+    'OSArchitecture0': 'os_architecture',
+    'OSLanguage0': 'os_language',
+    'OSProductSuite0': 'os_product_suite',
+    'OSType0': 'os_type',
+    'OtherTypeDescription0': 'other_type_description',
+    'PlusProductID0': 'plus_product_id',
+    'PlusVersionNumber0': 'plus_version_number',
+    'Primary0': 'primary',
+    'ProductType0': 'product_type',
+    'RegisteredUser0': 'registered_user',
+    'SerialNumber0': 'serial_number',
+    'ServicePackMajorVersion0': 'service_pack_major_version',
+    'ServicePackMinorVersion0': 'service_pack_minor_version',
+    'SizeStoredInPagingFiles0': 'size_stored_in_paging_files',
+    'Status0': 'status',
+    'SystemDevice0': 'system_device',
+    'SystemDirectory0': 'system_directory',
+    'TotalSwapSpaceSize0': 'total_swap_space_size',
+    'TotalVirtualMemorySize0': 'total_virtual_memory_size',
+    'TotalVisibleMemorySize0': 'total_visible_memory_size',
+    'Version0': 'version',
+    'WindowsDirectory0': 'windows_directory',
+}
+
+SECTIONS = [
+    {
+        'name': 'v_GS_OPERATING_SYSTEM',
+        'header': [
+            'resource_id',
+            'caption',
+            'manufacturer',
+        ],
+        'mapping': MAPPING,
+        'processor': partial(
+            processors.process_csv_rows,
+            model_class=sccm.VGsOperatingSystem,
+        ),
+    },
+]

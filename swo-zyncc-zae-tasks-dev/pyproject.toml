@@ -1,0 +1,182 @@
+[tool.ruff]
+line-length = 120
+target-version = 'py312'
+force-exclude = true
+
+[tool.ruff.lint]
+select = ['ALL']  # https://docs.astral.sh/ruff/rules/
+ignore = [
+    # Copy of ignore in zae-taskrunner
+    'A003',  # Some model fields 'have' to shadow Python builtins to make sense
+    'ANN401',  # Allow using Any type
+    'ARG001',  # Some function have required arguments, even if they are not used
+    'ARG002',  # Some methods have required arguments, even if they are not used
+    'B904',  # TODO: improve traceability of exceptions
+    'BLE001',  # In some cases allow catching Exception to keep everything working
+    'C416',  # Allow list comprehension instead of list()
+    'C420',  # Allow dict comprehension instead of fromkeys()
+    'C901',  # Make our own judgement whether something is too complex
+    'CPY001',  # Do not need to include copyright notice
+    'D100',  # Do not yet require module docstrings
+    'D101',  # Do not yet require class docstrings
+    'D102',  # Do not yet require module docstrings
+    'D103',  # Do not yet require function docstrings
+    'D104',  # Do not yet require package docstrings
+    'D106',  # Do not yet require nested class docstrings
+    'DTZ',  # Do not yet require time aware datetimes
+    'E203',  # Disagrees with black on spaces around colons
+    'E501',  # Often exceed the 120 line length
+    'EM',  # Allow string literals in exceptions
+    'EXE002',  # TODO: Fix file mode issues
+    'FBT001',  # Allow boolean typed positional arguments
+    'FBT002',  # Allow boolean default values for keywords
+    'FIX',  # Allow FIXME/TODO/XXX
+    'FURB140',  # Allow using a generator instead of starmap
+    'G004',  # Allow f-strings in logging messages
+    'ICN001',  # Explicit is better than implicit
+    'PLC0415', # Allow imports outside of top-level of a file
+    'PLC1901',  # Allow comparisons to empty strings, handle other falsey values differently
+    'PLR',  # Some functions have many arguments/branches
+    'PLR6301',  # Allow methods not using self
+    'PLW1641',  # Allow not implementing __hash__ for mutable object which does define __eq__
+    'PLW3201',  # Allow non standard __...__ names
+    'PT',  # Do not use pytest but unittest
+    'RET',  # These checks produce false positives
+    'S701',  # jinja2 is not used to generate HTML, autoescape leads to invalid AQL
+    'SIM108',  # Allow simple if-else-block instead of ternary operator
+    'SIM114',  # Allow multiple if branches returning same value
+    'SIM117',  # Nested with statements used in tests for subTest and assertRaises
+    'SLF001',  # Regularly use 'private' members, e.g. _id
+    'TD001',  # Allow FIXME
+    'TD002',  # Do not require author
+    'TD003',  # Do not require issue link
+    'TRY003',  # Specific messages for common exception classes
+    'TRY004',  # Other exceptions better indicate the root cause of the error
+    'TRY201',  # Allow explicit raising of specific caught errors
+
+    # Specific to zae-tasks
+    'ANN',  # No type annotation yet
+    'D105',  # Do not yet require magic method docstrings
+    'D107',  # Do not yet require class init docstrings
+    'ERA001',  # Expected cases of commented code in catalogs
+    'FLY002',  # Allow joining a fixed list of strings
+    'G004',  # Allow f-string in logging
+    'PD002',  # Be careful how inplace is used, fine when done correctly
+    'PLW2901',  # Allow overwriting loop variable inside the loop context, would be cleaner not to do this
+    'Q003',  # Ignored until formatter is applied
+    'RUF001',  # Intentional ambiguous characters in text and value to match
+    'RUF012',  # No type annotation yet
+    'S104',  # Misidentifies test data as hardcoded binding to all IP addresses
+    'S105',  # Reference urls are seen as passwords
+    'S202',  # Incorrectly flags zipfile.extractall and rarfile.extractall
+    'S324',  # Hashes not used for security related checks
+    'TRY400',  # Allow using logging.error instead of logging.exception
+]
+exclude = [
+    '.ipynb_checkpoints',
+]
+
+[tool.ruff.lint.per-file-ignores]
+'shared/consolidated_paths.py' = ['TID251']  # Path registry: the only production path_creator home (post-consolidation)
+'shared/raw_paths.py' = ['TID251']  # Path registry: the only production path_creator home (pre-consolidation)
+'ad_hoc/*' = ['S603', 'S607', 'T201', 'EXE001', 'PTH123', 'PTH119', 'PTH118', 'PTH110', 'TRY300']  # Allow subprocess and partial part, printing, shebang, os.path, try/except
+'identification/reports/entra_id_user_report_utils/make_columns_static.py' = ['TID252', 'T201']  # Allow printing for this manually run script. Allow relative import because script will not be used within the repository
+'licensing/utils.py' = ['TRY301']  # Allow raising exception in try block
+'prepare_runset/data_extraction.py' = ['PERF401']  # Complex loop, hard to fit in an extend
+'raw_data_loading/generic/*.py' = ['N999']  # Allow 'invalid' module names for generic mechanism
+'raw_data_loading/reports/middleware/*.py' = ['C405', 'PERF401', 'PTH204', 'S320']  # These reports are not officially supported, ignore encountered non-breaking errors
+'raw_data_loading/utils.py' = ['TRY301']  # Allow raising exception in try block
+'raw_data_loading/validators.py' = ['FBT003']  # Count does not allow keywords
+'raw_data_loading/xml_utils.py' = ['S320']  # Allow usage of nondefused lxml
+'tests/test_discovery/test_evidence_files.py' = ['S311']  # Allow using random.choice
+'transformations/base_validators.py' = ['PYI024']  # Allow collection.namedtuple for programmatically generated Key
+'transformations/lookup_tables/*/__init__.py' = ['F401']
+'transformations/lookup_tables/fmw/*installation_paths.py' = ['S108']  # Allow /tmp in client data
+'transformations/lookup_tables/generic/installed_software_components_version.py' = ['S104', 'S108']  # Misidentifies version number as IP addresses
+'transformations/sccm/transformers.py' = ['PTH118']  # Specific usage of path.join and ntpath.join
+'transformations/sccm/validators.py' = ['PTH118']  # Specific usage of path.join and ntpath.join
+'transformations/utils.py' = ['TRY301']  # Allow raising exception in try block
+
+[tool.ruff.lint.flake8-builtins]
+builtins-ignorelist = ['license']
+
+[tool.ruff.lint.flake8-tidy-imports]
+ban-relative-imports = 'all'
+
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+"zae_data_models.utils.path_creator".msg = "Define reusable paths in shared/consolidated_paths.py (post-consolidation) or shared/raw_paths.py (pre-consolidation)"
+
+[tool.ruff.lint.isort]
+lines-between-types = 1
+section-order = [
+    'future',
+    'standard-library',
+    'third-party',
+    'taskrunner',
+    'first-party',
+    'tests',
+    'local-folder',
+]
+
+[tool.ruff.lint.isort.sections]
+taskrunner = ['taskrunner']
+tests = ['tests']
+
+[tool.ruff.lint.pydocstyle]
+convention = 'google'
+
+[tool.ruff.lint.flake8-quotes]
+inline-quotes = 'single'
+
+[tool.ruff.format]
+quote-style = 'single'  # Prefer single quotes, except for triple quotes strings
+exclude = [
+    'augmentation/machine_type_classification.py',  # Keep entries on single line
+    'identification/catalog.py',  # Long strings and entries on single line
+    'identification/mappings.py',  # Keep entries on single line
+    'inventory/*',  # Keep entries on single line
+    'licensing/oracle_core_factors.py',  # Long regexes and comments
+    'transformations/lookup_tables/*',  # Keep entries on single line
+]
+
+[tool.coverage.run]
+branch = true
+source = ['.']
+
+[tool.coverage.report]
+show_missing = true
+skip_empty = true
+skip_covered = true
+exclude_also = [
+    'def run\(',
+    'if __name__ == .__main__.:',
+]
+
+[tool.typos.files]
+extend-exclude = [
+    'augmentation/machine_type_classification.py',
+    'catalog.py',
+    'inventory/cpus.py',
+    'regexes.py',
+    'tests/',
+    'transformations/lookup_tables/',
+]
+
+[tool.typos.default.extend-words]
+Activ = 'Activ'  # Microsoft license D365OperatActiv
+BA = 'BA'  # Excel Formula
+LIVECYCLE = 'LIVECYCLE' # Adobe product
+METRIX = 'METRIX' # custom app named
+automic = 'automic'
+clonable = 'clonable'  # Oracle model
+fnd = 'fnd'  # Ebs models
+fo = 'fo'
+froms = 'froms'
+hpe = 'hpe'
+mobiel = 'mobiel' # Dutch word
+nd = 'nd'
+ofr = 'ofr'  # Oracle Forms and Reports
+receptie = 'receptie'  # Dutch word
+softwares = 'softwares'  # mapping in lansweeper RDL
+som = 'som'
+synopsys = 'synopsys'

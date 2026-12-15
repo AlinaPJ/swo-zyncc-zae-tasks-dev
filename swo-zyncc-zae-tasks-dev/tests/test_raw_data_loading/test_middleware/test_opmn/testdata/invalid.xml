@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<opmn xmlns="http://www.oracle.com/ias-instance">
+  <process-manager>
+    <ias-instance id="id">
+    </ias-instance>
+  </process-manager>
+</opmn>

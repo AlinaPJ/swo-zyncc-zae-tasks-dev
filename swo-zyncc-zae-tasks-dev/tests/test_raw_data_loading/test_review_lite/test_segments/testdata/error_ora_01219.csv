@@ -1,0 +1,10 @@
+
+PARTITIONED DBA SEGMENTS (not applicable for release 7)
+------------------------------------------------------
+AUDIT_ID,OWNER,SEGMENT_TYPE,SEGMENT_NAME,PARTITION_COUNT,PARTITION_MIN,PARTITION_MAX,HOST_NAME,INSTANCE_NAME,SYSDATE
+GROUP BY OWNER, OBJECT_TYPE, OBJECT_NAME
+                  *
+ERROR at line 14:
+ORA-01219: database not open: queries allowed on fixed tables/views only
+
+

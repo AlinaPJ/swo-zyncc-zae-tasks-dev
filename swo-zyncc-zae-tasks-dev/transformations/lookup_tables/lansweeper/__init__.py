@@ -1,0 +1,1 @@
+from transformations.lookup_tables.lansweeper import supported_types

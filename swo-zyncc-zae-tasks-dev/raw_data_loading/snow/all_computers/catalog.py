@@ -1,0 +1,81 @@
+# %%
+from functools import partial
+
+from zae_data_models import snow
+
+from raw_data_loading.snow.all_computers import processors
+from raw_data_loading.snow.all_computers.mapping import MAPPING
+
+SECTIONS = [
+    {
+        'name': 'All Computers',
+        'header': [
+            'computer_name',
+            'cores_per_processor',
+            'host_computer_name',
+            'hypervisor',
+            'ip_address',
+            'last_scanned',
+            'manufacturer',
+            'model',
+            'operating_system_normalized',
+            'processor_type',
+            'processors',
+            'virtual',
+        ],
+        'mapping': MAPPING,
+        # TODO: figure out if any of the ignored columns need to be migrated inside the data model
+        'ignored_columns': [
+            'BIOS Serial number',
+            'BIOS date',
+            'BIOS version',
+            'Client configuration',
+            'Client install date',
+            'Client site name',
+            'Client version',
+            'Has RDP connections',
+            'Info transfer date',
+            'Invoice reference',
+            'Last sign in',
+            'Memory (MB)',
+            'Memory slots',
+            'Memory slots, available',
+            'Microsoft Core factor table (EUR)',
+            'Microsoft Core factor table (SEK)',
+            'Microsoft Core factor table (USD)',
+            'Most frequent user (logon count)',
+            'Most frequent user',
+            'Notes',
+            'Oracle Processor Core Factor Table (EUR)',
+            'Oracle Processor Core Factor Table (SEK)',
+            'Oracle Processor Core Factor Table (USD)',
+            'Portable',
+            'Purchase date',
+            'Purchase price (EUR)',
+            'Purchase price (SEK)',
+            'Purchase price (USD)',
+            'Scan identifier',
+            'Scanner version',
+            'Security code',
+            'Serial Number',
+            'Service update',
+            'System disk (GB)',
+            'System disk available (GB)',
+            'Total application cost (EUR)',
+            'Total application cost (SEK)',
+            'Total application cost (USD)',
+            'Total cost (EUR)',
+            'Total cost (SEK)',
+            'Total cost (USD)',
+            'Updated by',
+            'Updated',
+            'Warranty Expiration Date',
+            'Warranty Info',
+            'Client site name',
+        ],
+        'processor': partial(
+            processors.process_all_computers,
+            model_class=snow.AllComputers,
+        ),
+    },
+]

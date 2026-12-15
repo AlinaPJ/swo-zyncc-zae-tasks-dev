@@ -1,0 +1,51 @@
+Content-Type: multipart/mixed; boundary="===============2882035778070980618=="
+MIME-Version: 1.0
+Subject: Test Email
+From: sender@test.com
+To: recipient@test.com
+
+--===============2882035778070980618==
+Content-Type: multipart/related;
+ boundary="===============1842481202346679695=="
+MIME-Version: 1.0
+
+--===============1842481202346679695==
+Content-Type: multipart/alternative;
+ boundary="===============2242956831879702644=="
+MIME-Version: 1.0
+
+--===============2242956831879702644==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+This is the plain text body
+--===============2242956831879702644==
+Content-Type: text/html; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+<html><body><p>Hello</p><img src="cid:image1"></body></html>
+--===============2242956831879702644==--
+
+--===============1842481202346679695==
+Content-Type: image/png
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-ID: <image1>
+Content-Disposition: inline; filename="embedded_image.png"
+
+iVBORw0KGgoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+
+--===============1842481202346679695==--
+
+--===============2882035778070980618==
+Content-Type: application/octet-stream
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="test_attachment.txt"
+
+VGhpcyBpcyB0aGUgY29udGVudCBvZiB0aGUgYXR0YWNobWVudA==
+
+--===============2882035778070980618==--

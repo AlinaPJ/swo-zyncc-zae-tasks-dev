@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<registry xmlns="http://xmlns.oracle.com/cie/gdr/rgy">
+  <distributions>
+    <distribution name="name" version="version">
+      <product-families>
+        <product-family name="name">
+        </product-family>
+      </product-families>
+    </distribution>
+  </distributions>
+</registry>

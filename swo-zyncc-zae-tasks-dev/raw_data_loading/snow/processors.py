@@ -1,0 +1,15 @@
+# %%
+import pandas
+
+from taskrunner.graphdb import db
+
+from raw_data_loading import base_processors
+
+
+def process_xlsx_data(data, evidence_file, model_class):
+    data_to_keep = data.astype(object).where(pandas.notna(data), None).dropna(axis=0, how='all')
+    with db.create_batch() as batch_db:
+        for row in data_to_keep.itertuples(index=False):
+            row_data = {k: base_processors._nan_to_none(v) for k, v in row._asdict().items()}
+            raw_model = model_class(**row_data)
+            base_processors.save_raw_model(raw_model, evidence_file, batch_db)

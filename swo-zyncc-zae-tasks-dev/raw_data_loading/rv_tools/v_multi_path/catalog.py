@@ -1,0 +1,95 @@
+# %%
+from functools import partial
+
+from zae_data_models import rv_tools
+
+from raw_data_loading.rv_tools import processors
+
+MODEL_CLASS = rv_tools.VMultiPath
+MAPPING = {
+    'Cluster': 'cluster',
+    'Datacenter': 'datacenter',
+    'Datastore': 'datastore_name',
+    'Disk': 'disk_name',
+    'Display name': 'display_name',
+    'Host': 'esxi_host',
+    'Level': 'scsi_level',
+    'Model': 'model',
+    'Object ID': 'object_id',
+    'Oper. State': 'operational_state',
+    'Path 1 state': 'path_1_state',
+    'Path 1': 'path_1',
+    'Path 2 state': 'path_2_state',
+    'Path 2': 'path_2',
+    'Path 3 state': 'path_3_state',
+    'Path 3': 'path_3',
+    'Path 4 state': 'path_4_state',
+    'Path 4': 'path_4',
+    'Path 5 state': 'path_5_state',
+    'Path 5': 'path_5',
+    'Path 6 state': 'path_6_state',
+    'Path 6': 'path_6',
+    'Path 7 state': 'path_7_state',
+    'Path 7': 'path_7',
+    'Path 8 state': 'path_8_state',
+    'Path 8': 'path_8',
+    'Policy': 'policy',
+    'Queue depth': 'queue_depth',
+    'Revision': 'revision',
+    'Serial #': 'serial_number',
+    'UUID': 'datastore_uuid',
+    'VI SDK Server': 'vi_sdk_server',
+    'VI SDK UUID': 'vi_sdk_uuid',
+    'Vendor': 'vendor',
+    'vMultiPathCluster': 'cluster',
+    'vMultiPathDataCenter': 'datacenter',
+    'vMultiPathDatastoreName': 'datastore_name',
+    'vMultiPathDiskName': 'disk_name',
+    'vMultiPathDisplayName': 'display_name',
+    'vMultiPathHost': 'esxi_host',
+    'vMultiPathInstanceUUID': 'vi_sdk_uuid',
+    'vMultiPathModel': 'model',
+    'vMultiPathObjectID': 'object_id',
+    'vMultiPathOperationalState': 'operational_state',
+    'vMultiPathPath1': 'path_1',
+    'vMultiPathPath1State': 'path_1_state',
+    'vMultiPathPath2': 'path_2',
+    'vMultiPathPath2State': 'path_2_state',
+    'vMultiPathPath3': 'path_3',
+    'vMultiPathPath3State': 'path_3_state',
+    'vMultiPathPath4': 'path_4',
+    'vMultiPathPath4State': 'path_4_state',
+    'vMultiPathPath5': 'path_5',
+    'vMultiPathPath5State': 'path_5_state',
+    'vMultiPathPath6': 'path_6',
+    'vMultiPathPath6State': 'path_6_state',
+    'vMultiPathPath7': 'path_7',
+    'vMultiPathPath7State': 'path_7_state',
+    'vMultiPathPath8': 'path_8',
+    'vMultiPathPath8State': 'path_8_state',
+    'vMultiPathPolicy': 'policy',
+    'vMultiPathQueueDepth': 'queue_depth',
+    'vMultiPathRevision': 'revision',
+    'vMultiPathSCSILevel': 'scsi_level',
+    'vMultiPathSerialNumber': 'serial_number',
+    'vMultiPathUUID': 'datastore_uuid',
+    'vMultiPathVISDKServer': 'vi_sdk_server',
+    'vMultiPathVStorageSupport': 'vstorage_support',
+    'vMultiPathVendor': 'vendor',
+    'vStorage': 'vstorage_support',
+}
+
+CUSTOM_FIELDS_TO_IGNORE = []
+
+SECTIONS = [
+    {
+        'name': 'vMultiPath',
+        'header': [],  # Empty to allow any header
+        'mapping': MAPPING,
+        'ignored_columns': CUSTOM_FIELDS_TO_IGNORE,
+        'processor': partial(
+            processors.process_csv_rows,
+            model_class=MODEL_CLASS,
+        ),
+    },
+]

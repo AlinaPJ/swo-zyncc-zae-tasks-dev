@@ -1,0 +1,2 @@
+file_name,file_path,file_hash,file_name_related_download,file_version_related_download,assessment,assessment_id,questionnaire,opco_bu,transfer_method,received_from_name,received_from_email,received_date,shared_by,shared_date,content_description
+defiant.zip,assessment_answer_files/defiant.zip,11111111111111111111111111111111,,,Test Assessment,1701,Workflow v74205,,Workflow,Bashir,bashir@ds9.com,2022-02-22 11:11:11.121314+00:00,,,

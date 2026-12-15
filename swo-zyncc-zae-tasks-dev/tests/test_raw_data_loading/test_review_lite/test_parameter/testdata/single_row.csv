@@ -1,0 +1,9 @@
+
+DATABASE PARAMETER
+------------------------------------------
+AUDIT_ID,NAME,VALUE,ISDEFAULT,DESCRIPTION,HOST_NAME,INSTANCE_NAME,SYSDATE
+
+0,cpu_count,8,TRUE,number of CPUs for this instance,bashir,zimmerman~CRUSHER,2010-01-10_01:11:01,
+
+1 row selected.
+

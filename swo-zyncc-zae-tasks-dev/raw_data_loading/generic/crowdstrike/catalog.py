@@ -1,0 +1,52 @@
+# %%
+from raw_data_loading.generic import processors
+
+SECTIONS = [
+    {
+        'name': 'crowdstrike',
+        'header': [
+            'RawSoftwareComponent__name',
+            'RawSoftwareComponent__version',
+            'RawAbstractMachine__name',
+            'RawSoftwareComponent__publisher',
+        ],
+        'mapping': {
+            'Application': 'RawSoftwareComponent__name',
+            'Application version': 'RawSoftwareComponent__version',
+            'Hostname': 'RawAbstractMachine__name',
+            'Domain': 'RawAbstractMachine__domain_name',
+            'Vendor': 'RawSoftwareComponent__publisher',
+        },
+        'ignored_columns': [
+            'Application category',
+            'Install date',
+            'Last used date',
+            'Application last updated',
+            'Last username',
+            'Last file name',
+            'Last file hash',
+            'Suspicious activity (app)',
+            'Build number',
+            'Country',
+            'CPU architecture',
+            'Device type',
+            'File path',
+            'Application first seen',
+            'Host groups',
+            'Internet exposure',
+            'Last user SID',
+            'MAC address',
+            'Manufacturer',
+            'Network prefix',
+            'Organizational unit',
+            'OS Version',
+            'Platform',
+            'Sensor ID',
+            'Sensor IP address',
+            'Sensor version',
+            'Site name',
+            'Tags',
+        ],
+        'processor': processors.process_csv_rows,
+    },
+]
