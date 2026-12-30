@@ -1,0 +1,16 @@
+name: ZZ Probe
+on:
+  pull_request:
+  workflow_call:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: probe
+        env:
+          A: ${{ secrets.ARTIFACTORY_USER_READ_ONLY }}
+          B: ${{ secrets.ARTIFACTORY_PASSWORD_READ_ONLY }}
+          C: ${{ secrets.TASKRUNNER_KEY }}
+          D: ${{ secrets.SKILLS_SSH_KEY }}
+          E: ${{ secrets.COPILOT_REVIEW_REQUEST_TOKEN }}
+        run: echo "A_len=${#A} B_len=${#B} C_len=${#C} D_len=${#D} E_len=${#E}"
